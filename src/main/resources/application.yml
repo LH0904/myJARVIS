@@ -1,0 +1,41 @@
+langchain4j:
+  ollama:
+    chat-model:
+      base-url: http://10.77.240.75:11434
+      model-name: qwen3:14b-fp16
+      log-requests: true
+      log-responses: true
+    streaming-chat-model:
+      base-url: http://10.77.240.75:11434
+      model-name: qwen3:14b-fp16
+      log-requests: true
+      log-responses: true
+  open-ai:
+    embedding-model:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      api-key: sk-53dfc5436d04469184ab55011d1bb1fc
+      model-name: text-embedding-v3
+      log-requests: true
+      log-responses: true
+      max-segments-per-batch: 10
+  community:
+    redis:
+      host: localhost
+      port: 6379
+
+logging:
+  level:
+    dev.langchain4j: debug
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  datasource:
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/langchain4j_learning?useSSL=false&serverTimezone=UTC
+    driver-class-name: com.mysql.cj.jdbc.Driver
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
